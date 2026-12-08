@@ -7,6 +7,16 @@ from contextlib import asynccontextmanager
 from copy import deepcopy
 from types import SimpleNamespace
 
+import sys
+from unittest import mock
+
+# PyAudio needs PortAudio and a C compiler to install. The tests never open an audio device, so a stand-in
+# lets strands.experimental.bidi import where PyAudio is missing (for example, a minimal CI image).
+try:
+    import pyaudio  # noqa: F401
+except ImportError:
+    sys.modules["pyaudio"] = mock.MagicMock(name="pyaudio")
+
 import boto3
 import pytest
 from botocore.client import BaseClient
