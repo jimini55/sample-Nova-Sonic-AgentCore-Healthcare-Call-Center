@@ -37,7 +37,6 @@ dependencies = [
     "opentelemetry-semantic-conventions==0.60b1",
     "packaging==26.0",
     "prompt-toolkit==3.0.52",
-    "pyaudio==0.2.14",
     "pycparser==3.0",
     "pydantic==2.12.5",
     "pydantic-core==2.41.5",
